@@ -29,13 +29,14 @@ _The above creates a virtual serial port /dev/ttyTCP0_
 
     sudo nano /home/pi/autorigctld.sh   
 
+    #!/bin/bash
     rigctld -r /dev/ttyUSB0 -s 19200 -m 344 -t 4532 &
 ===========================
 
     sudo nano /home/pi/autorotctld.sh (note of the 5 seconds delay for each)
 
     #!/bin/bash
-    sleep 5 && sudo socat pty,link=/dev/ttyESP0,ignoreeof,user=pi,group=dialout,mode=777,raw,echo=0 tcp:192.168.1.51:23 &
+    sleep 5 && sudo socat pty,link=/dev/ttyESP0,ignoreeof,user=pi,group=dialout,mode=777,raw,echo=0,unlink-close=0 tcp:192.168.1.51:23,forever &
     sleep 5 && rotctld -m 202 -r /dev/ttyESP0 -s 9600 -C timeout=500 -vvv
 
 ===========================
