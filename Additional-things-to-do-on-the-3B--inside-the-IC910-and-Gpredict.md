@@ -14,31 +14,43 @@
     sudo socat pty,link=/dev/ttyTCP0,ignoreeof,user=pi,group=dialout,mode=777,raw,echo=0 tcp:10.10.0.211:23 &
 _The above creates a virtual serial port /dev/ttyTCP0_
 
+To Listen to socat traffic:
+
+    ss -l
+
 #### Steps on how to auto start socat to create a virtual port named /dev/ttyESP0   
+
+First create a script that will run rigctld, rotctld and socat at bootup:  
+(note that & stands for backgrounding)
+
+    sudo nano /home/pi/autorigrot.sh
+
+    #!/bin/bash
+    rigctld -m 344 -r /dev/ttyUSB0 -t 4532 -s 19200 &
+    sudo socat pty,link=/dev/ttyESP0,ignoreeof,user=pi,group=dialout,mode=777,raw,echo=0 tcp:192.168.1.51:23,forever &
+    rotctld -m 202 -r /dev/ttyESP0 -t 4533 -s 19200 -C timeout=500 -vvv
+
+Don't forget to make the script executable by:  
+
+    chmod +x autorigrot.sh
+
+To check:  
+
+    ls -l
+
+You will see the autorigrot now turned to green.  (executable file)  
+
+===========================
+
 
     sudo nano /etc/xdg/lxsession/LXDE-pi/autostart
 
     @lxpanel --profile LXDE-pi
     @pcmanfm --desktop --profile LXDE-pi
     @xscreensaver -no-splash
+    @/home/pi/autorigrot.sh
     @gpredict
-    @/home/pi/autorigctld.sh
-    @/home/pi/autorotctld.sh
     point-rpi
-===========================
-
-    sudo nano /home/pi/autorigctld.sh   
-
-    #!/bin/bash
-    rigctld -r /dev/ttyUSB0 -s 19200 -m 344 -t 4532 &
-===========================
-
-    sudo nano /home/pi/autorotctld.sh (note of the 5 seconds delay for each)
-
-    #!/bin/bash
-    sleep 5 && sudo socat pty,link=/dev/ttyESP0,ignoreeof,user=pi,group=dialout,mode=777,raw,echo=0,unlink-close=0 tcp:192.168.1.51:23,forever &
-    sleep 5 && rotctld -m 202 -r /dev/ttyESP0 -s 9600 -C timeout=500 -vvv
-
 ===========================
 
 ## Gpredict
@@ -58,3 +70,12 @@ PTT status: None
 VFO Up/Down: Not applicable  
 LO down: 0 Lo up: 0  
 Signalling AOS LOS both unchecked  
+
+To monitor Gpredict log:  
+    
+    tail -f /home/pi/.config/Gpredict/logs/gpredict.log
+
+Connect to the already running rotctld, and set position to 135.0 degrees azimuth and 30.0 degrees elevation with a 1 second read timeout from the shell prompt:  
+
+    echo "\set_pos 135.0 30.0" | nc -w 1 localhost 4533
+
