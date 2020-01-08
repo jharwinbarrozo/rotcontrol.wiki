@@ -1,7 +1,5 @@
-Serial1  
-9600  
-
-
+## Serial and Baud of the Arduino Micro   
+In Arduino IDE, make sure rotcontrol.io is set to Serial1 and Baud rate to 19200
 
 ## NodeMCU dependancies   
     curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py
