@@ -20,25 +20,58 @@ To Listen to socat traffic:
 
 #### Steps on how to auto start socat to create a virtual port named /dev/ttyESP0   
 
-First create a script that will run rigctld, rotctld and socat at bootup:  
+First create scripts that will run rigctld, rotctld and socat at bootup:  
 (note that & stands for backgrounding)
 
-    sudo nano /home/pi/autorigrot.sh
+    sudo nano /home/pi/autorig.sh
 
     #!/bin/bash
     rigctld -m 344 -r /dev/ttyUSB0 -t 4532 -s 19200 &
-    sudo socat pty,link=/dev/ttyESP0,ignoreeof,user=pi,group=dialout,mode=777,raw,echo=0 tcp:192.168.1.51:23,forever &
-    rotctld -m 202 -r /dev/ttyESP0 -t 4533 -s 19200 -C timeout=500 -vvv
+save
+
+    sudo nano /home/pi/autorot.sh
+    #!/bin/bash   
+    sleep 3 && rotctld -m 202 -r /dev/ttyESP0 -t 4533 -s 19200 -C timeout=500 -vvv
+save
+    
+    sudo nano /home/pi/autosocat.sh
+    #!/bin/bash   
+    sudo socat pty,link=/dev/ttyESP0,ignoreeof,user=pi,group=dialout,mode=777,raw,echo=0 tcp:192.168.1.51:23,forever,keepalive,keepidle=10,keepintvl=10,keepcnt=4 &
+save
 
 Don't forget to make the script executable by:  
 
-    chmod +x autorigrot.sh
+    chmod +x autorig.sh
+    chmod +x autorot.sh
+    chmod +x autosocat.sh
 
 To check:  
 
     ls -l
 
-You will see the autorigrot now turned to green.  (executable file)  
+You will see these 3 scripts now turned to green.  (executable file)  
+
+Very handy script to stop any rotctld and rigctld processes. 
+
+    sudo nano /home/pi/stoprigrot.sh
+    #!/bin/bash
+
+    # finds rigctl and rotctl PIDs and SIGTERMs them
+    # Michael Hirsch
+
+    RigPID=$(pgrep rigctld)
+    RotPID=$(pgrep rotctld)
+
+    [[ -n $RigPID ]] && { echo "Stopping rigctld PID $RigPID"; kill $RigPID; }
+
+    [[ -n $RotPID ]] && { echo "Stopping rotctld PID $RotPID"; kill $RotPID; }  
+
+save
+
+How to run this stoprigrot - just bash it :) Do it twice! So you would know if there's any other duplicate processes you are not aware of.   
+
+    bash /home/pi/stoprigrot.sh 
+
 
 ===========================
 
