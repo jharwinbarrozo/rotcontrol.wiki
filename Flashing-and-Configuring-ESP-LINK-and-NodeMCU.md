@@ -1,5 +1,5 @@
 ## Serial and Baud of the Arduino Micro   
-In Arduino IDE, make sure rotcontrol.io is set to Serial1 and Baud rate to 19200
+In Arduino IDE, make sure [rotcontrol.ino](https://github.com/jharwinbarrozo/rotcontrol/blob/master/rotcontrol.ino) is set to Serial1 and Baud rate to 19200
 
 ## NodeMCU dependancies   
     curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py
@@ -19,20 +19,20 @@ Second, install esptool.py
 
 
     cd ESP-LINK
-    esptool.py --port /dev/tty.SLAB_USBtoUART --baud 230400 write_flash --flash_size 4MB --flash_freq 80m -- 
-    flash_mode dio \
-    0x00000 boot_v1.7.bin 0x1000 user1.bin \
-    0x3FC000 esp_init_data_default.bin 0x3FE000 blank.bin  
+    ./esptool/esptool.py --port /dev/tty.SLAB_USBtoUART --baud 230400 write_flash --flash_size 4MB --flash_freq 80m --flash_mode dio \ 0x00000 boot_v1.7.bin 0x1000 user1.bin \ 0x3FC000 esp_init_data_default.bin 0x3FE000 blank.bin  
+
 _**Attention:** For some modules you have to set the flash mode to dio by adding --fm dio to the command line above, otherwise they won't boot._
 
-The recommended connections for an esp-12 module are:
+Remember NodeMCU ESP-12 put out boot message on TXD, so that might give problem to the connected uC. So better use the 'swapped uart'. You can change this in the Pin Assignment.
 
-* URXD: connect to TX of microcontroller
-* UTXD: connect to RX of microcontroller
-* GPIO12 / **D6**: connect to RESET of microcontroller
-* GPIO13 / **D7**: connect to ISP of LPC/ARM microcontroller (not used with Arduino/AVR)
+* GPIO15: / **D8**: connect to TX of microcontroller
+* GPIO13 / **D7**: connect to RX of microcontroller
+* GPIO1 / **TX pin**: connect to RESET of microcontroller
 * GPIO0 / **D3**: either a 1k-10k pull-up resistor to 3.3v or a green "conn" LED via a 1k-2.2k resistor to 3.3V (indicates wifi status)
-* GPIO2 / **D4**: either a 1k-10k pull-up resistor to 3.3v or a yellow "ser" LED via a 1k-2.2k resistor to 3.3V (indicates serial activity)
+* GPIO2 / **D4**: either a 1k-10k pull-up resistor to 3.3v or a yellow "ser" LED via a 1k-2.2k resistor to 3.3V (indicates serial activity)  
+ 
+**Rx Pull-up** should be activate in the Pin Assignment
+
 
 Esp-link Wifi configuration
 ===========================
