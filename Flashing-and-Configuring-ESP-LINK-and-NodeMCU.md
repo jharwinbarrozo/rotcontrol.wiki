@@ -25,8 +25,8 @@ _**Attention:** For some modules you have to set the flash mode to dio by adding
 
 Remember NodeMCU ESP-12 put out boot message on TXD, so that might give problem to the connected uC. So better use the 'swapped uart'. You can change this in the Pin Assignment.
 
-* GPIO15: / **D8**: connect to TX of microcontroller
-* GPIO13 / **D7**: connect to RX of microcontroller
+* GPIO13: / **D7**: connect to TX of microcontroller
+* GPIO15 / **D8**: connect to RX of microcontroller
 * GPIO1 / **TX pin**: connect to RESET of microcontroller
 * GPIO0 / **D3**: either a 1k-10k pull-up resistor to 3.3v or a green "conn" LED via a 1k-2.2k resistor to 3.3V (indicates wifi status)
 * GPIO2 / **D4**: either a 1k-10k pull-up resistor to 3.3v or a yellow "ser" LED via a 1k-2.2k resistor to 3.3V (indicates serial activity)  
