@@ -19,7 +19,7 @@ Second, install esptool.py
 
 
     cd ESP-LINK
-    ./esptool/esptool.py --port /dev/tty.SLAB_USBtoUART --baud 230400 write_flash --flash_size 4MB --flash_freq 80m --flash_mode dio \ 0x00000 boot_v1.7.bin 0x1000 user1.bin \ 0x3FC000 esp_init_data_default.bin 0x3FE000 blank.bin  
+    ~/esptool/esptool.py --port /dev/tty.SLAB_USBtoUART --baud 230400 write_flash --flash_size 4MB --flash_freq 80m --flash_mode dio \ 0x00000 boot_v1.7.bin 0x1000 user1.bin \ 0x3FC000 esp_init_data_default.bin 0x3FE000 blank.bin  
 
 _**Attention:** For some modules you have to set the flash mode to dio by adding --fm dio to the command line above, otherwise they won't boot._
 
