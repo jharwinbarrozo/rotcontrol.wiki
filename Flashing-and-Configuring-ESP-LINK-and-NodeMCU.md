@@ -1,6 +1,8 @@
 ## Serial and Baud of the Arduino Micro   
 In Arduino IDE, make sure [rotcontrol.ino](https://github.com/jharwinbarrozo/rotcontrol/blob/master/rotcontrol.ino) is set to Serial1 and Baud rate to 19200
 
+## MacOSx you need to install xcode in the appstore first   
+
 ## NodeMCU dependancies   
     curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py
     python get-pip.py
