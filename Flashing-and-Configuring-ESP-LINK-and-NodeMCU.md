@@ -15,7 +15,7 @@ Second, install esptool.py
     
     git clone https://github.com/themadinventor/esptool.git
     cd esptool
-    python setup.py install
+    sudo python setup.py install
     cd ..
     esptool.py -h   
 
