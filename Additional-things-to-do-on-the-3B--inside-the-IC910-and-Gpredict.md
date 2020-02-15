@@ -7,7 +7,7 @@
 
 #### Install Socat   
 
-    sudo apt-get socat
+    sudo apt-get install socat
 
 #### Example usage of socat  
 
