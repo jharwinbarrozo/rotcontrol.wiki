@@ -88,3 +88,9 @@ Change both to 1 (if your preferred soundcard has number 1 indicated from alsami
 
 How to install wine:   
 https://tecadmin.net/install-wine-on-ubuntu/  
+
+Uninstall a program installed with Wine  
+$ wine uninstaller  
+// and select which one you need to remove  
+
+#######################################################################
