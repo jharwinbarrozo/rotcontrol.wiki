@@ -64,3 +64,6 @@ auto run pacmd virtual audio source
 make sure you select where this virtual source will get his source.   
 
 ###################################################   
+
+To check imac model name on ubuntu:   
+`$ sudo dmidecode | grep "Product Name"`
