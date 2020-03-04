@@ -82,4 +82,9 @@ take note of that number (usually 0 1 2 3)
 `defaults.ctl.card 0`   
 `defaults.pcm.card 0`
 
-Change to 1
+Change both to 1 (if your preferred soundcard has number 1 indicated from alsamixer)   
+
+############################################################
+
+How to install wine:   
+https://tecadmin.net/install-wine-on-ubuntu/  
