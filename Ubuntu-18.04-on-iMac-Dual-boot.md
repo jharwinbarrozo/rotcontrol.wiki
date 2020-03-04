@@ -66,4 +66,20 @@ make sure you select where this virtual source will get his source.
 ###################################################   
 
 To check imac model name on ubuntu:   
-`$ sudo dmidecode | grep "Product Name"`
+`$ sudo dmidecode | grep "Product Name"`   
+
+######################################################   
+
+To set certain sound card to be always on default, first run   
+
+`$ alsamixeredit`   
+// Press F6 to know what is the number of your preferred sound card,
+take note of that number (usually 0 1 2 3)   
+
+//Then edit alsa.conf   
+`$ sudo nano /usr/share/alsa/alsa.conf`   
+
+`defaults.ctl.card 0`   
+`defaults.pcm.card 0`
+
+Change to 1
