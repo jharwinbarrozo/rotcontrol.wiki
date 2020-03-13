@@ -1,7 +1,5 @@
 # Issues and solutions:   
 
-###########################################################   
-
 // Foxtelem can't find Java:   
 check first   
 `$ java -version`   
@@ -11,8 +9,6 @@ check first
 
 // Foxtelem failed to load module "canberra-gtk-module"   
 `$ sudo apt install libcanberra-gtk-module libcanberra-gtk3-module`   
-
-###########################################################   
 
 //  ## How to auto start rigctld, socat, rotctld in just one script   
 
@@ -41,14 +37,12 @@ check first
 
 @reboot /home/ubuntu/autorun.sh   
 
-###########################################################   
-
 ## how to install psensor (check temp and fan speed)   
 `$ sudo apt install psensor`   
 
 // Go to Preferences->Startup and the check Launch on session startup to start Psensor at each boot.   
 
-###########################################################   
+
 ## auto run pacmd virtual audio source   
 
 `$ sudo apt install pavucontrol`   
@@ -63,12 +57,8 @@ check first
 // in pavucontrol   
 make sure you select where this virtual source will get his source.   
 
-###################################################   
-
 ## To check imac model name on ubuntu:   
 `$ sudo dmidecode | grep "Product Name"`   
-
-######################################################   
 
 ## To set certain sound card to be always on default, first run   
 
@@ -84,13 +74,9 @@ take note of that number (usually 0 1 2 3)
 
 Change both to 1 (if your preferred soundcard has number 1 indicated from alsamixer)   
 
-############################################################
-
 ## How to install wine:   
 https://tecadmin.net/install-wine-on-ubuntu/  
 
 ## Uninstall a program installed with Wine  
 $ wine uninstaller  
 // and select which one you need to remove  
-
-#######################################################################
