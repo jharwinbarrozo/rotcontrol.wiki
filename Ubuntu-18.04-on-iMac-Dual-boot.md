@@ -1,6 +1,6 @@
 # Issues and solutions:   
 
-// Foxtelem can't find Java:   
+## Foxtelem can't find Java:   
 check first   
 `$ java -version`   
 
@@ -10,7 +10,7 @@ check first
 // Foxtelem failed to load module "canberra-gtk-module"   
 `$ sudo apt install libcanberra-gtk-module libcanberra-gtk3-module`   
 
-//  ## How to auto start rigctld, socat, rotctld in just one script   
+## How to auto start rigctld, socat, rotctld in just one script   
 
 //  Create a script named autorun.sh   
 
