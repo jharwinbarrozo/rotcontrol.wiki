@@ -1,4 +1,4 @@
-##Issues and solutions:   
+# Issues and solutions:   
 
 ###########################################################   
 
@@ -14,7 +14,7 @@ check first
 
 ###########################################################   
 
-//  How to auto start rigctld, socat, rotctld in just one script   
+//  ## How to auto start rigctld, socat, rotctld in just one script   
 
 //  Create a script named autorun.sh   
 
@@ -43,13 +43,13 @@ check first
 
 ###########################################################   
 
-how to install psensor (check temp and fan speed)   
+## how to install psensor (check temp and fan speed)   
 `$ sudo apt install psensor`   
 
 // Go to Preferences->Startup and the check Launch on session startup to start Psensor at each boot.   
 
 ###########################################################   
-auto run pacmd virtual audio source   
+## auto run pacmd virtual audio source   
 
 `$ sudo apt install pavucontrol`   
 
@@ -65,12 +65,12 @@ make sure you select where this virtual source will get his source.
 
 ###################################################   
 
-To check imac model name on ubuntu:   
+## To check imac model name on ubuntu:   
 `$ sudo dmidecode | grep "Product Name"`   
 
 ######################################################   
 
-To set certain sound card to be always on default, first run   
+## To set certain sound card to be always on default, first run   
 
 `$ alsamixeredit`   
 // Press F6 to know what is the number of your preferred sound card,
@@ -86,10 +86,10 @@ Change both to 1 (if your preferred soundcard has number 1 indicated from alsami
 
 ############################################################
 
-How to install wine:   
+## How to install wine:   
 https://tecadmin.net/install-wine-on-ubuntu/  
 
-Uninstall a program installed with Wine  
+## Uninstall a program installed with Wine  
 $ wine uninstaller  
 // and select which one you need to remove  
 
