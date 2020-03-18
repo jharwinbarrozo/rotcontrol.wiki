@@ -4,7 +4,7 @@
 `make check`   
 `make install` but we will be using checkinstall here   
 
-`sudo apt install checinstall `
+`sudo apt install checkinstall `
 
 For installing snapshot build:   
 1. Download the latest daily snapshot build here:   
