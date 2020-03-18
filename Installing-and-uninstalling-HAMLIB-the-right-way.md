@@ -1,10 +1,19 @@
-## First 3 steps to do:
+## High level steps to do:
 `./configure`   
 `make`   
 `make check`   
-`make install` but we will be using checkinstall here   
+`make install` but we will be using checkinstall here; `sudo apt install checkinstall`   
+`sudo ldconfig`   
 
-`sudo apt install checkinstall `
+**NOTE!**  If Hamlib has not been _**previously installed as a locally built**_
+_**package**_ you will need to make sure that 'ldconfig' is configured correctly
+and run after 'make install'.  Most modern distributions have an
+/etc/ld.so.conf.d/ directory where local configuration can be made. Later
+versions of Debian and derivatives have a file named 'libc.conf' in this
+directory.  The contents of libc.conf are:
+
+libc default configuration   
+/usr/local/lib   
 
 For installing snapshot build:   
 1. Download the latest daily snapshot build here:   
@@ -23,7 +32,8 @@ the user's home directory under the 'local' subdirectory.
 7. `make check` this will make sure everything working well   
 8. `sudo checkinstall` you need to sudo   
 9. Answer y to create /doc-pak   
-10. You can write a description for this snapshot build for example: snapshot build dated 03/17/2020   
+10. You can write a description for this snapshot build for example:   
+**snapshot build dated 03/17/2020**
 11. Enter to continue   
 12. Some of the files created by the installation are inside the home directory: /home    
 You probably don't want them to be included in the package.   
