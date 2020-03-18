@@ -2,7 +2,9 @@
 `./configure`   
 `make`   
 `make check`   
-`make install` but we will be using checkinstall here; `sudo apt install checkinstall`   
+`sudo apt install checkinstall`   
+`*make install` but we will be using checkinstall here; so   
+`sudo checkinstall`   
 `sudo ldconfig`   
 
 **NOTE!**  If Hamlib has not been _**previously installed as a locally built**_
