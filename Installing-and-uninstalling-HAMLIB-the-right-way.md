@@ -37,6 +37,14 @@ Do you want me to list them?  [n]: N
 
 `sudo dpkg -r hamlib`
 
+## To run and test this hamlib:
+you should be insert the path to where the rigctl and rotctl is located (/home/ubuntu/local/bin)   
+
+`/home/ubuntu/local/bin/rigctld`   
+`/home/ubuntu/local/bin/rotctld`   
+
+rigctld with d stands for daemon
+
 ## Helpful to know   
 cd into the hamlib-4.0~git (this is the source location), invoking:   
 `make clean` will delete the binary files from the source directory after compiling   
