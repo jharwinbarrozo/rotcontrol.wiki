@@ -1,4 +1,5 @@
 ## High level steps to do:
+`cd /inside/the/source/directory`   
 `./configure`   
 `make`   
 `make check`   
