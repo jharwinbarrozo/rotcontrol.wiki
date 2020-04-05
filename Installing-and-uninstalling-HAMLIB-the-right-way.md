@@ -1,5 +1,5 @@
 ## High level steps to do:
-`cd /inside/the/source/directory`   
+`cd /inside/the/source/directory`   which is usually at `~/home/ubuntu/hamlib-4.0~git `   
 `./configure`   
 `make`   
 `make check`   
