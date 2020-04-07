@@ -75,9 +75,23 @@ take note of that number (usually 0 1 2 3)
 Change both to 1 (if your preferred soundcard has number 1 indicated from alsamixer)   
 
 ## How to install wine:   
-http://ubuntuhandbook.org/index.php/2020/01/install-wine-5-0-stable-ubuntu-18-04-19-10/   - -- preferred    
-https://tecadmin.net/install-wine-on-ubuntu/  
-
+http://ubuntuhandbook.org/index.php/2020/01/install-wine-5-0-stable-ubuntu-18-04-19-10/   
 ## Uninstall a program installed with Wine  
 $ wine uninstaller  
 // and select which one you need to remove  
+
+## How to install UISS 5.4.2 using wine     
+First, download the .exe from the creator's website. http://users.belgacom.net/hamradio/uissdownload.htm    
+`wine uninstaller`   - this will open a dialog where you could see all installed wine application, we need to install uiss from here so that we can see the log error from a terminal.    
+Click install and locate the .exe file   
+
+You will encounter an error, although the installation of the uiss will go through. THe error looks like this:   
+`module:import_dll Library MSVBVM60.DLL (which is needed by UISS...`    
+
+## TO SOLVE THIS: We need to install [winetricks](https://wiki.winehq.org/Winetricks) to properly download the missing .DLL    
+`cd "${HOME}/Downloads"`    
+`wget  https://raw.githubusercontent.com/Winetricks/winetricks/master/src/winetricks`    
+`chmod +x winetricks`    
+`sh winetricks vb6run`   
+
+Then try to reinstall again UISS. 
