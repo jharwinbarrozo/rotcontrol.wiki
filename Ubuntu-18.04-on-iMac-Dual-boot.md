@@ -75,6 +75,7 @@ take note of that number (usually 0 1 2 3)
 Change both to 1 (if your preferred soundcard has number 1 indicated from alsamixer)   
 
 ## How to install wine:   
+http://ubuntuhandbook.org/index.php/2020/01/install-wine-5-0-stable-ubuntu-18-04-19-10/   - -- preferred    
 https://tecadmin.net/install-wine-on-ubuntu/  
 
 ## Uninstall a program installed with Wine  
