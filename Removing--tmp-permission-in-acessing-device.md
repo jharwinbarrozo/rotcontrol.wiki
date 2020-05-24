@@ -1,0 +1,1 @@
+https://stackoverflow.com/questions/26496352/symlink-giving-permission-denied-to-root
