@@ -20,7 +20,7 @@ libc default configuration
 
 For installing snapshot build:   
 1. Download the latest daily snapshot build here:   
-[n0nb.users.sourceforge.net](n0nb.users.sourceforge.net)   
+[n0nb.users.sourceforge.net](http://n0nb.users.sourceforge.net)
 2. `cd ./Downloads `   
 3. `tar -xvzf hamlib-4.0~git-xxxxxxxxxxx-2020MMDD.tar.gz ` 
 or you can just use the GUI archive manager and put the extracted file to /home/ubuntu, this will create a folder named hamlib-4.0~git   
