@@ -16,10 +16,10 @@ check first
 
 `$ nano autorun.sh`   
 
-`#!/bin/bash`
+`#!/bin/bash`   
 `sudo socat PTY,link=/dev/ttyESP0,raw,echo=0,ignoreeof,user=ubuntu,group=dialout,mode=777 PTY,link=/dev/ttyVA00,raw,echo=0,ignoreeof,user=ubuntu,group=dialout,mode=777 &`   
 `sleep 2;`   
-`sudo socat open:/dev/ttyVA00,ignoreeof,user=ubuntu,group=dialout,mode=777,raw,echo=0 tcp:192.168.1.52:23,ignoreeof,forever,keepalive,keepidle=10,keepintvl=10,keepcnt=4 &`   
+`sudo socat open:/dev/ttyVA00,ignoreeof,user=ubuntu,group=dialout,mode=777,raw,echo=0 tcp:192.168.1.52:23,ignoreeof,forever,keepalive,keepidle=10,keepintvl=10,keepcnt=4 &`      
 `sleep 2;`   
 `sudo rigctld -m 344 -r /dev/ttyUSB0 -t 4532 -s 19200 &`   
 `sleep 1;`   
