@@ -69,4 +69,5 @@ if you do the git clone method `git clone -n https://github.com/hamlib/hamlib.gi
 `git log -1` - will give information which commit you are currently checked out.   
 `git checkout master` - will put head to master.   
 `git pull` - will pull all current update from github repo
+`git checkout b244fe2` - this is the latest working hamlib commit
 
