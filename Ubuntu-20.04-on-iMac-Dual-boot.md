@@ -120,12 +120,12 @@ wget http://ftp.de.debian.org/debian/pool/main/o/openjpeg2/libopenjp2-7_2.1.0-2_
 
 wget http://ftp.de.debian.org/debian/pool/main/o/openjpeg2/libopenjp2-7-dev_2.1.0-2_amd64.deb
 
-cd ~/Downloads
-tar -xvzf qsstv_9.4.2.tar.gz
-cd qsstv_9.4.2
-qmake
-make
-sudo make install
+cd ~/Downloads   
+tar -xvzf qsstv_9.4.4.tar.gz   
+cd qsstv_9.4.4      
+qmake   
+make   
+sudo make install   
 
 ## Gpredict   
 git clone https://github.com/csete/gpredict.git   
