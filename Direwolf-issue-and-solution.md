@@ -1,3 +1,14 @@
+`cd ~`   
+`git clone https://www.github.com/wb2osz/direwolf`   
+`cd direwolf`   
+`git checkout dev`   
+`mkdir build && cd build`   
+`cmake ..`   
+`make -j4`   
+`sudo make install`   
+`make install-conf`   
+
+`sudo chmod -R 777 /dev/hidraw*`   
 
 * if direwolf is saying you need to rebuild direwolf to support CM108 PTT, just install libudev-dev and rebuild direwolf again.  
 `sudo apt-get install libudev-dev`
